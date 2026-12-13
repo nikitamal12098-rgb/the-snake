@@ -60,6 +60,7 @@ class GameObject:
         """Отрисовка объекта на экране."""
         pass
 
+
 class Apple(GameObject):
     """Класс яблока."""
 
@@ -79,11 +80,12 @@ class Apple(GameObject):
     def draw(self):
         """Отрисовка яблока на экране."""
         rect = pygame.Rect(
-            self.position, 
+            self.position,
             (GRID_SIZE, GRID_SIZE)
         )
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
+
 
 class Snake(GameObject):
     """Класс змейки."""
@@ -105,16 +107,16 @@ class Snake(GameObject):
             self.next_direction = None
 
     def move(self):
-        """Перемещение змейки"""
-
+        """Перемещение змейки."""
         head_x, head_y = self.get_head_position()
         dx, dy = self.direction
         new_head = (
-            (head_x +dx * GRID_SIZE) % SCREEN_WIDTH,
+            (head_x + dx * GRID_SIZE) % SCREEN_WIDTH,
             (head_y + dy * GRID_SIZE) % SCREEN_HEIGHT
         )
 
         self.positions.insert(0, new_head)
+        self.position = new_head
 
         if len(self.positions) > self.length:
             self.last = self.positions.pop()
@@ -133,18 +135,18 @@ class Snake(GameObject):
         pygame.draw.rect(screen, self.body_color, head_rect)
         pygame.draw.rect(screen, BORDER_COLOR, head_rect, 1)
 
-
         # Затирание последнего сегмента
         if self.last:
             last_rect = pygame.Rect(
-                self.last, 
+                self.last,
                 (GRID_SIZE, GRID_SIZE)
             )
             pygame.draw.rect(
-                screen, 
-                BOARD_BACKGROUND_COLOR, 
+                screen,
+                BOARD_BACKGROUND_COLOR,
                 last_rect
             )
+
     def reset(self):
         """Сброс змейки в начальное состояние."""
         self.positions = [
@@ -157,10 +159,12 @@ class Snake(GameObject):
         self.direction = choice([UP, DOWN, LEFT, RIGHT])
         self.next_direction = None
         self.last = None
+        self.position = self.positions[0]
 
     def get_head_position(self):
         """Вернуть координаты головы змейки."""
         return self.positions[0]
+
 
 def handle_keys(game_object):
     """Обработка действий пользователя."""
@@ -177,6 +181,7 @@ def handle_keys(game_object):
                 game_object.next_direction = LEFT
             elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
                 game_object.next_direction = RIGHT
+
 
 def main():
     """Запустить основной игровой цикл."""
